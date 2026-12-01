@@ -1,8 +1,11 @@
 # PS5 Pro watcher (GitHub)
 
-Checks Best Buy Canada, Canada Computers, Staples and Visions for a PS5 Pro about every 5 minutes,
-and sends an alert to your phone and desktop through ntfy when one is in stock.
-It runs on GitHub's servers, so your laptop can be off. It never adds to cart or buys anything.
+Checks Best Buy Canada for a PS5 Pro about every 5 minutes, and sends an alert to your phone
+and desktop through ntfy when one is in stock. It runs on GitHub's servers, so your laptop can be off.
+It never adds to cart or buys anything.
+
+Other stores aren't checked from here: Staples and Visions block GitHub's servers, and Canada Computers
+doesn't show stock to them. Use the "Notify me" button on those stores' PS5 Pro pages instead.
 
 ## One-time setup (about 10 minutes, all in the browser)
 
@@ -17,7 +20,7 @@ It runs on GitHub's servers, so your laptop can be off. It never adds to cart or
    Name: `NTFY_TOPIC`. Secret: your topic name (the same one you subscribed to in the ntfy phone app). Click **Add secret**.
 6. **Test it.** Open the **Actions** tab (click **I understand… enable them** if asked), pick **PS5 Pro watcher**,
    click **Run workflow**, tick **Send a test alert to my phone**, and click **Run workflow**.
-   After 1–2 minutes your phone should get "PS5 Pro watcher test". Click the run to see a table of what each store showed.
+   Within a minute your phone should get "PS5 Pro watcher test". Click the run to see a table of what each Best Buy listing showed.
 7. **Desktop alerts (optional).** In Chrome, open https://ntfy.sh/app, subscribe to the same topic, and allow notifications.
    Keep that tab open (it can be pinned) to get Windows pop-ups.
 
