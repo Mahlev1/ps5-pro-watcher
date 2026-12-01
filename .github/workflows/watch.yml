@@ -20,26 +20,15 @@ permissions:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
-      - name: Cache the browser
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-1.49.1
-
-      - name: Install the browser
-        run: |
-          pip install playwright==1.49.1
-          python -m playwright install --with-deps chromium
-
-      - name: Check stores
+      - name: Check Best Buy
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           MAX_PRICE: "1150"
