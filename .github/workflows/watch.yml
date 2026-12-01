@@ -1,0 +1,48 @@
+name: PS5 Pro watcher
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # every 5 minutes (GitHub often starts these a few minutes late)
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "Send a test alert to my phone"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ps5pro-watch
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache the browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.49.1
+
+      - name: Install the browser
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+
+      - name: Check stores
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          MAX_PRICE: "1150"
+          POSTAL_CODE: "T2P"
+          TEST_ALERT: ${{ inputs.test_alert }}
+        run: python watch.py
